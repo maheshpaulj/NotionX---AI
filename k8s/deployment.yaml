@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-api-deployment
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ai-api
+  template:
+    metadata:
+      labels:
+        app: ai-api
+    spec:
+      containers:
+      - name: ai-api-server
+        image: 503698126220.dkr.ecr.us-east-1.amazonaws.com/notionx-ai-api:manual-v1 # Placeholder
+        ports:
+        - containerPort: 9090
+        envFrom:
+        - secretRef:
+            name: notionx-secrets
