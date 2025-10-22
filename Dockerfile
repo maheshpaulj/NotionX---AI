@@ -1,8 +1,17 @@
-FROM node:18-alpine
+# Dockerfile for notionx-ai
+
+FROM node:20-alpine
 WORKDIR /app
-ENV NODE_ENV=production
-COPY package*.json ./
-RUN npm install --only=production
-COPY . .
-EXPOSE 9090
-CMD [ "node", "server.js" ] # Or your main entrypoint file
+
+COPY package.json package-lock.json* ./
+RUN npm install --production
+
+# Copy the server wrapper, wrangler config, and source code
+COPY server.js wrangler.toml ./
+COPY src ./src
+
+# The port the Miniflare server will run on
+EXPOSE 8888
+
+# The command to start the server
+CMD ["npm", "start"]

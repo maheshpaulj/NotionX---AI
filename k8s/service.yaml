@@ -1,12 +1,14 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: ai-api-service
+  name: notionx-ai-service
 spec:
+  # This service is only accessible from within the Kubernetes cluster.
+  # The frontend will call it at http://notionx-ai-service:8080
+  type: ClusterIP
   selector:
-    app: ai-api
+    app: notionx-ai
   ports:
     - protocol: TCP
-      port: 9090
-      targetPort: 9090
-  type: ClusterIP # ONLY reachable from inside the cluster
+      port: 8888
+      targetPort: 8888
